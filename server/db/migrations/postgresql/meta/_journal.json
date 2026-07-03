@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1782997852977,
+      "tag": "0000_colossal_microbe",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783006240398,
+      "tag": "0001_optimal_obadiah_stane",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1783073886133,
+      "tag": "0002_natural_gravity",
+      "breakpoints": true
+    }
+  ]
+}

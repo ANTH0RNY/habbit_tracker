@@ -1,0 +1,1 @@
+ALTER TABLE "goals" ADD CONSTRAINT "goals_name_created_by_unique" UNIQUE("name","created_by");

@@ -1,0 +1,21 @@
+services:
+  postgres_db:
+    image: postgres:18-trixie
+    container_name: postgres_db
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - ${POSTGRES_PORT}:5432
+    networks:
+      - habbit_tracker
+    volumes:
+      - habbit_tracker:/var/lib/postgresql/18/data
+
+networks:
+  habbit_tracker:
+    driver: bridge
+
+volumes:
+  habbit_tracker:
