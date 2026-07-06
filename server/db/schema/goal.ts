@@ -1,6 +1,6 @@
 import { pgTable, text, uuid, date, integer, pgEnum, unique } from 'drizzle-orm/pg-core'
 import { auditFields } from '~~/server/utils/columns'
-import { GoalStatus } from '#shared/types/db'
+import { GoalStatus } from '#shared/types/enums'
 
 export const goalStatusEnum = pgEnum(
   'goal_status',

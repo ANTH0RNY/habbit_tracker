@@ -1,33 +1,17 @@
-import type { users, goals } from '@nuxthub/db/schema'
+// import type { users, goals, habitItems } from '@nuxthub/db/schema'
+import { goals } from "#server/db/schema/goal"
+import { users } from "#server/db/schema/user"
+import { habitItems } from "#server/db/schema/habitItem"
 
 // For reading data
 export type User = typeof users.$inferSelect
 export type Goal = typeof goals.$inferSelect
+export type HabitItem = typeof habitItems.$inferSelect
 // for creating data
 export type NewUser = typeof users.$inferInsert
 export type NewGoal = typeof goals.$inferInsert
+export type NewHabitItem = typeof habitItems.$inferInsert
 
 export type PublicUser = Omit<User, 'passwordHash'>
 
-export enum GoalStatus {
-  Active = 'ACTIVE',
-  Finished = 'FINISHED',
-  Paused = 'PAUSED',
-  Failed = 'FAILED'
-}
 
-export enum HabitDataType {
-  Bool = 'BOOL',
-  Duration = 'DURATION',
-  Number = 'NUMBER'
-}
-
-export enum HabitStatus {
-  Active = 'ACTIVE',
-  Paused = 'PAUSED'
-}
-
-export enum HabitGraphType {
-  PieChart = 'PIE_CHART',
-  LineGraph = 'LINE_GRAPH'
-}

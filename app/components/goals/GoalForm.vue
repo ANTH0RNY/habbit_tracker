@@ -70,6 +70,7 @@ async function onSubmit(event: FormSubmitEvent<GoalCreateSchema>) {
     }
   }
 }
+
 </script>
 
 <template>
@@ -81,7 +82,7 @@ async function onSubmit(event: FormSubmitEvent<GoalCreateSchema>) {
   >
     <UCard class="w-xl m-auto">
       <template #header>
-        <h2 class="font-semibold text-primary">
+        <h2 class="font-semibold text-primary text-lg">
           Start a new goal
         </h2>
         <p />

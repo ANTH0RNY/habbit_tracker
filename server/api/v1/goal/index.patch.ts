@@ -1,4 +1,4 @@
-import { GoalStatus } from '~~/shared/types/db'
+import { GoalStatus } from '~~/shared/types/enums'
 import * as z from 'zod'
 import { db } from '@nuxthub/db'
 import { eq, and } from 'drizzle-orm'

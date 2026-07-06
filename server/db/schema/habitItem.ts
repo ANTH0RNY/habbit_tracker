@@ -1,7 +1,7 @@
 import { pgTable, text, uuid, pgEnum } from 'drizzle-orm/pg-core'
 import { auditFields } from '~~/server/utils/columns'
 import { goals } from '#server/db/schema/goal'
-import { HabitDataType, HabitGraphType, HabitStatus } from '#shared/types/db'
+import { HabitDataType, HabitGraphType, HabitStatus } from '#shared/types/enums'
 
 export const habitDataTypeEnum = pgEnum(
   'habit_data_type',

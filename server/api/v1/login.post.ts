@@ -33,5 +33,8 @@ export default defineEventHandler(async (event) => {
   }
   await setUserSession(event, {
     user: publicUser
+  },
+  {
+    maxAge: 60 * 60 * 24 * 1 // 1 day
   })
 })

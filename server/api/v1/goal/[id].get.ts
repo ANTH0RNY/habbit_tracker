@@ -6,8 +6,8 @@ export default defineAuthedEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
   if (!id) {
     throw createError({
-      status: 400,
-      message: 'Bad request'
+      status: 404,
+      message: 'Not Found'
     })
   }
   const user = event.context.user

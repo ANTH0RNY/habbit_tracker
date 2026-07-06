@@ -19,7 +19,6 @@ export default defineNuxtConfig({
     content: false
 
   },
-
   routeRules: {
     '/': { prerender: true }
   },
