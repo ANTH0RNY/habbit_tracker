@@ -1,5 +1,5 @@
 import { db } from '@nuxthub/db'
-import { habitItems } from "#server/db/schema/habitItem"
+import { habitItems } from '#server/db/schema/habitItem'
 import { eq, and } from 'drizzle-orm'
 // import * as z from 'zod'
 
@@ -19,5 +19,4 @@ export default defineAuthedEventHandler(async (event) => {
   return await db.select().from(habitItems).where(
     and(...conditions)
   )
-
 })

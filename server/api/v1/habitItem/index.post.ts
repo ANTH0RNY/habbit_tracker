@@ -1,6 +1,5 @@
-import { type NewHabitItem } from "~~/shared/types/db"
-import { schema, db } from "@nuxthub/db"
-
+import type { NewHabitItem } from '~~/shared/types/db'
+import { schema, db } from '@nuxthub/db'
 
 export default defineAuthedEventHandler(async (event) => {
   const { name, notes, dataType, graphType, goalId } = await readValidatedBody(event, habitItemCreateSchema.parse)

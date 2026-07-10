@@ -1,37 +1,37 @@
 <script setup lang="ts">
-import { formatDate2 } from "~~/shared/utils/ui_functions";
-import MyLogo from "~/assets/my-icons/logo-WB.svg";
+import { formatDate2 } from '~~/shared/utils/ui_functions'
+import MyLogo from '~/assets/my-icons/logo-WB.svg'
 
-const router = useRoute();
+const router = useRoute()
 
-const user = useGetUser();
+const user = useGetUser()
 
-const publicUser = user.value as unknown as PublicUser;
-const avatar = publicUser.avatar as string;
+const publicUser = user.value as unknown as PublicUser
+const avatar = publicUser.avatar as string
 type NavItem = {
-  url: string;
-  icon: string;
-  text?: string;
-};
+  url: string
+  icon: string
+  text?: string
+}
 
 const navItems: NavItem[] = [
   {
-    url: "/goals",
-    icon: "i-lucide-bookmark",
-    text: "Goals",
+    url: '/goals',
+    icon: 'i-lucide-bookmark',
+    text: 'Goals'
   },
   {
-    url: "/habitItems",
-    icon: "i-lucide-crosshair",
-    text: "Habits",
-  },
-];
+    url: '/habitItems',
+    icon: 'i-lucide-crosshair',
+    text: 'Habits'
+  }
+]
 
-type VariantType = "link" | "solid" | "outline" | "soft" | "subtle" | "ghost";
+type VariantType = 'link' | 'solid' | 'outline' | 'soft' | 'subtle' | 'ghost'
 
 const getVariant = (url: string): VariantType => {
-  return router.path === url ? "soft" : "link";
-};
+  return router.path === url ? 'soft' : 'link'
+}
 </script>
 
 <template>
@@ -41,12 +41,18 @@ const getVariant = (url: string): VariantType => {
         <div
           class="size-10 bg-[#F59E0B] aspect-square rounded-lg flex items-center p-2"
         >
-          <img :src="MyLogo" class="" />
+          <img
+            :src="MyLogo"
+            class=""
+          >
         </div>
       </div>
       <!-- <hr class="bg-muted w-full" /> -->
       <div class="flex flex-col gap-2">
-        <template v-for="(item, idx) in navItems" :key="idx">
+        <template
+          v-for="(item, idx) in navItems"
+          :key="idx"
+        >
           <UButton
             v-if="!item.text"
             :icon="item.icon"
@@ -63,7 +69,7 @@ const getVariant = (url: string): VariantType => {
             :content="{
               align: 'center',
               side: 'right',
-              sideOffset: 8,
+              sideOffset: 8
             }"
           >
             <UButton
@@ -88,7 +94,11 @@ const getVariant = (url: string): VariantType => {
         >
           {{ formatDate2(new Date()) }}
         </UButton>
-        <UChip text="2" size="3xl" color="error">
+        <UChip
+          text="2"
+          size="3xl"
+          color="error"
+        >
           <UButton
             icon="i-lucide-bell"
             size="md"
@@ -97,8 +107,15 @@ const getVariant = (url: string): VariantType => {
             color="neutral"
           />
         </UChip>
-        <UButton variant="ghost" class="ms-6">
-          <UAvatar :src="avatar" class="" size="lg" />
+        <UButton
+          variant="ghost"
+          class="ms-6"
+        >
+          <UAvatar
+            :src="avatar"
+            class=""
+            size="lg"
+          />
         </UButton>
       </div>
       <div

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 definePageMeta({
-  middleware: ["authenticated"],
-  layout: "dashboard",
-});
+  middleware: ['authenticated'],
+  layout: 'dashboard'
+})
 </script>
 
 <template>

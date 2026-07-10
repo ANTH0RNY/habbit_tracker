@@ -1,15 +1,15 @@
 <script lang="ts" setup>
 interface ButtonProps {
-  text: string;
-  handler: () => void;
+  text: string
+  handler: () => void
 }
 const { buttonProps } = defineProps<{
-  buttonProps?: ButtonProps;
-  title?: string;
-}>();
+  buttonProps?: ButtonProps
+  title?: string
+}>()
 
 function clickHandler(_: MouseEvent) {
-  if (buttonProps) buttonProps.handler();
+  if (buttonProps) buttonProps.handler()
 }
 // #f9f8f4
 </script>
@@ -26,14 +26,14 @@ function clickHandler(_: MouseEvent) {
 
       <UButton
         v-if="buttonProps"
-        @click="clickHandler"
         class="ms-auto h-fit w-fit"
+        @click="clickHandler"
       >
         {{ buttonProps.text }}
       </UButton>
     </div>
-    <slot name="cards"></slot>
-    <slot name="table"> </slot>
+    <slot name="cards" />
+    <slot name="table" />
   </div>
 </template>
 

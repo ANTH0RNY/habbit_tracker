@@ -3,9 +3,9 @@ export const useGetUser = () => {
   if (!user || !user.value) {
     throw createError({
       status: 401,
-      message: "UnAuthorized",
+      message: 'UnAuthorized',
       fatal: true
     })
   }
-  return user;
+  return user
 }

@@ -32,10 +32,10 @@ export const goalCreateSchema = z.object({
 })
 
 export const habitItemCreateSchema = z.object({
-  name: z.string("Name is required").min(1),
+  name: z.string('Name is required').min(1),
   notes: z.string().optional(),
-  dataType: z.enum(Object.values(HabitDataType) as [HabitDataType, ...HabitDataType[]], "Invalid input"),
-  graphType: z.enum(Object.values(HabitGraphType) as [HabitGraphType, ...HabitGraphType[]], "Invalid input").optional(),
+  dataType: z.enum(Object.values(HabitDataType) as [HabitDataType, ...HabitDataType[]], 'Invalid input'),
+  graphType: z.enum(Object.values(HabitGraphType) as [HabitGraphType, ...HabitGraphType[]], 'Invalid input').optional(),
   goalId: z.uuid()
 })
 

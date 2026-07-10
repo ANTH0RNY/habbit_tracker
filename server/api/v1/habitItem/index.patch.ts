@@ -9,11 +9,11 @@ const validationSchema = z.object({
   notes: z.string().optional(),
   dataType: z.enum(Object.values(HabitDataType) as [HabitDataType, ...HabitDataType[]]).optional(),
   graphType: z.enum(Object.values(HabitGraphType) as [HabitGraphType, ...HabitGraphType[]]).optional(),
-  status: z.enum(Object.values(HabitStatus) as [HabitStatus, ...HabitStatus[]]).optional(),
+  status: z.enum(Object.values(HabitStatus) as [HabitStatus, ...HabitStatus[]]).optional()
 })
 
 export default defineAuthedEventHandler(async (event) => {
-  const { id, name, notes, dataType, graphType, status } = await readValidatedBody(event, validationSchema.parse);
+  const { id, name, notes, dataType, graphType, status } = await readValidatedBody(event, validationSchema.parse)
   const user = event.context.user
 
   const existingHabitItem = (await db.select().from(habitItems).where(
@@ -25,7 +25,7 @@ export default defineAuthedEventHandler(async (event) => {
   if (!existingHabitItem) {
     throw createError({
       status: 400,
-      message: "Bad request"
+      message: 'Bad request'
     })
   }
   const result = await db.update(habitItems).set({
@@ -33,7 +33,7 @@ export default defineAuthedEventHandler(async (event) => {
     notes: notes ?? existingHabitItem.notes,
     dataType: dataType ?? existingHabitItem.dataType,
     graphType: graphType ?? existingHabitItem.graphType,
-    status: status ?? existingHabitItem.status,
+    status: status ?? existingHabitItem.status
   }).where(eq(habitItems.id, id)).returning()
   return result[0]
 })
