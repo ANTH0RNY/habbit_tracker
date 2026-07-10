@@ -1,6 +1,11 @@
-export default defineNuxtRouteMiddleware(() => {
+export default defineNuxtRouteMiddleware(({ fullPath }) => {
   const { loggedIn } = useUserSession()
   if (!loggedIn.value) {
-    return navigateTo('/auth/login')
+    return navigateTo({
+      path: '/auth/login',
+      query: {
+        next: fullPath
+      }
+    })
   }
 })

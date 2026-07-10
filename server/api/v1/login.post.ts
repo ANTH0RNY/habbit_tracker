@@ -14,11 +14,12 @@ export default defineEventHandler(async (event) => {
   const user = await db.query.users.findFirst({
     where: eq(users.email, email)
   })
-  if (!user)
+  if (!user) {
     throw createError({
       status: 401,
       message: 'Bad credentials'
     })
+  }
   if (!(await verifyPassword(user.passwordHash, password)))
     throw createError({
       status: 401,
@@ -34,7 +35,7 @@ export default defineEventHandler(async (event) => {
   await setUserSession(event, {
     user: publicUser
   },
-  {
-    maxAge: 60 * 60 * 24 * 1 // 1 day
-  })
+    {
+      maxAge: 60 * 60 * 24 * 1 // 1 day
+    })
 })

@@ -1,0 +1,118 @@
+<script setup lang="ts">
+import { formatDate2 } from "~~/shared/utils/ui_functions";
+import MyLogo from "~/assets/my-icons/logo-WB.svg";
+
+const router = useRoute();
+
+const user = useGetUser();
+
+const publicUser = user.value as unknown as PublicUser;
+const avatar = publicUser.avatar as string;
+type NavItem = {
+  url: string;
+  icon: string;
+  text?: string;
+};
+
+const navItems: NavItem[] = [
+  {
+    url: "/goals",
+    icon: "i-lucide-bookmark",
+    text: "Goals",
+  },
+  {
+    url: "/habitItems",
+    icon: "i-lucide-crosshair",
+    text: "Habits",
+  },
+];
+
+type VariantType = "link" | "solid" | "outline" | "soft" | "subtle" | "ghost";
+
+const getVariant = (url: string): VariantType => {
+  return router.path === url ? "soft" : "link";
+};
+</script>
+
+<template>
+  <div class="flex flex-1 min-h-screen">
+    <div class="w-14 p-2 flex flex-col items-center gap-6">
+      <div>
+        <div
+          class="size-10 bg-[#F59E0B] aspect-square rounded-lg flex items-center p-2"
+        >
+          <img :src="MyLogo" class="" />
+        </div>
+      </div>
+      <!-- <hr class="bg-muted w-full" /> -->
+      <div class="flex flex-col gap-2">
+        <template v-for="(item, idx) in navItems" :key="idx">
+          <UButton
+            v-if="!item.text"
+            :icon="item.icon"
+            size="md"
+            variant="link"
+            color="neutral"
+            :to="item.url"
+          />
+          <UTooltip
+            v-else
+            :text="item.text"
+            :delay-duration="0"
+            arrow
+            :content="{
+              align: 'center',
+              side: 'right',
+              sideOffset: 8,
+            }"
+          >
+            <UButton
+              :icon="item.icon"
+              size="md"
+              :variant="getVariant(item.url)"
+              color="neutral"
+              :to="item.url"
+            />
+          </UTooltip>
+        </template>
+      </div>
+    </div>
+
+    <div class="flex-1 flex flex-col">
+      <div class="py-0.5 shrink-0 flex gap-3 items-center px-4">
+        <div class="ms-auto" />
+        <UButton
+          trailing-icon="i-lucide-calendar"
+          variant="soft"
+          color="neutral"
+        >
+          {{ formatDate2(new Date()) }}
+        </UButton>
+        <UChip text="2" size="3xl" color="error">
+          <UButton
+            icon="i-lucide-bell"
+            size="md"
+            variant="soft"
+            class="ms-2"
+            color="neutral"
+          />
+        </UChip>
+        <UButton variant="ghost" class="ms-6">
+          <UAvatar :src="avatar" class="" size="lg" />
+        </UButton>
+      </div>
+      <div
+        class="flex-1 me-4 mb-4 rounded-xl overflow-hidden border border-muted bg-[#f9f8f4] flex-col"
+      >
+        <NuxtLoadingIndicator />
+        <slot />
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.unique-font {
+  font-family: "Bitcount Single", Roboto, sans-serif;
+}
+</style>

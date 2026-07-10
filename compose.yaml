@@ -11,8 +11,7 @@ services:
     networks:
       - habbit_tracker
     volumes:
-      - habbit_tracker:/var/lib/postgresql/18/data
-
+      - habbit_tracker:/var/lib/postgresql
 networks:
   habbit_tracker:
     driver: bridge

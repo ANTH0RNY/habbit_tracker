@@ -3,10 +3,10 @@ import { db, schema } from '@nuxthub/db'
 export default defineTask({
   meta: {
     name: 'db:seed',
-    description: 'Seed database with initial data'
+    description: 'Seed database with initial user data'
   },
   async run() {
-    console.log('Seeding database')
+    console.log('Seeding users')
 
     const users = [
       {
@@ -28,6 +28,6 @@ export default defineTask({
     ]
     await db.insert(schema.users).values(users)
 
-    return { result: 'Database seeded successful' }
+    return { result: 'Users seeded successful' }
   }
 })

@@ -1,11 +1,11 @@
 import { db } from '@nuxthub/db'
 import { habitItems } from "#server/db/schema/habitItem"
 import { eq, and } from 'drizzle-orm'
-import * as z from 'zod'
+// import * as z from 'zod'
 
-const querySchema = z.object({
-  goal: z.string().optional
-})
+// const querySchema = z.object({
+//   goal: z.string().optional
+// })
 
 export default defineAuthedEventHandler(async (event) => {
   const user = event.context.user
@@ -15,7 +15,6 @@ export default defineAuthedEventHandler(async (event) => {
   const query = getQuery(event)
   const goal = query.goal as string | undefined
   if (goal) conditions.push(eq(habitItems.goalId, goal))
-
 
   return await db.select().from(habitItems).where(
     and(...conditions)

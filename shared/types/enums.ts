@@ -18,5 +18,6 @@ export enum HabitStatus {
 
 export enum HabitGraphType {
   PieChart = 'PIE_CHART',
-  LineGraph = 'LINE_GRAPH'
+  LineGraph = 'LINE_GRAPH',
+  BarGraph = "BAR_GRAPH",
 }

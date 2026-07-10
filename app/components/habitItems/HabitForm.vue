@@ -94,7 +94,7 @@ const goalSelect = computed(() => {
 });
 </script>
 <template>
-  <div v-if="error">
+  <!-- <div v-if="error">
     <p>Error has occurred</p>
   </div>
 
@@ -106,10 +106,9 @@ const goalSelect = computed(() => {
       <UIcon name="i-lucide-loader" class="size-12 text-primary animate-spin" />
       <p class="font-semibold">Loading...</p>
     </div>
-  </div>
+  </div> -->
 
   <UForm
-    v-else
     class=""
     :schema="habitItemCreateSchema"
     :state="state"
@@ -123,32 +122,45 @@ const goalSelect = computed(() => {
         </p>
       </template>
       <div class="w-full flex flex-col gap-10">
-        <!-- <div class="grid grid-cols-2 gap-4"> -->
-        <UFormField label="Name" name="name">
-          <UInput class="w-full" v-model="state.name" />
-        </UFormField>
-        <UFormField label="Data Type" name="dataType">
-          <USelect :items="dataTypes" class="w-full" v-model="state.dataType" />
-        </UFormField>
+        <div class="md:grid md:grid-cols-2 md:gap-2 flex flex-col gap-10">
+          <UFormField label="Name" name="name">
+            <UInput class="w-full" v-model="state.name" />
+          </UFormField>
 
-        <UFormField label="Graph Type" name="graphType">
-          <USelect
-            :items="graphTypes"
-            name="graphType"
-            class="w-full"
-            v-model="state.graphType"
-          />
-        </UFormField>
-        <UFormField name="goalId" label="Goal">
-          <USelect :items="goalSelect" class="w-full" v-model="state.goalId" />
-        </UFormField>
+          <UFormField name="goalId" label="Goal">
+            <USelect
+              :items="goalSelect"
+              class="w-full"
+              v-model="state.goalId"
+            />
+          </UFormField>
+        </div>
+        <div class="md:grid md:grid-cols-2 md:gap-2 flex flex-col gap-10">
+          <UFormField label="Data Type" name="dataType">
+            <USelect
+              :items="dataTypes"
+              class="w-full"
+              v-model="state.dataType"
+            />
+          </UFormField>
+
+          <UFormField label="Graph Type" name="graphType">
+            <USelect
+              :items="graphTypes"
+              name="graphType"
+              class="w-full"
+              v-model="state.graphType"
+            />
+          </UFormField>
+        </div>
+
         <!-- </div> -->
         <UFormField label="Notes" name="notes">
           <UTextarea class="w-full" v-model="state.notes" />
         </UFormField>
       </div>
       <template #footer>
-        <UButton v-if="habitItem" class="font-semibold!" type="submit">
+        <UButton v-if="!habitItem" class="font-semibold!" type="submit">
           Create
         </UButton>
         <UButton v-else class="font-semibold!" type="submit" variant="outline">

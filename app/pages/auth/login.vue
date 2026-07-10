@@ -1,50 +1,66 @@
 <script setup lang="ts">
-import * as z from 'zod'
-import type { FormSubmitEvent } from '#ui/types'
+import * as z from "zod";
+import type { FormSubmitEvent } from "#ui/types";
 
-const { fetch: refreshSession } = useUserSession()
+const { fetch: refreshSession } = useUserSession();
 const schema = z.object({
-  email: z.email('Invalid email'),
+  email: z.email("Invalid email"),
   password: z
-    .string('Password is required.')
-    .min(8, 'Must be at least 8 characters')
-})
-type Schema = z.output<typeof schema>
+    .string("Password is required.")
+    .min(8, "Must be at least 8 characters"),
+});
+type Schema = z.output<typeof schema>;
 const state = reactive<Partial<Schema>>({
   email: undefined,
-  password: undefined
-})
-const show = ref(false)
-const toast = useToast()
+  password: undefined,
+});
+const show = ref(false);
+const toast = useToast();
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
-  login(event.data)
+  login(event.data);
 }
 
-const NAVIGATE_TO_PATH = '/'
+const NAVIGATE_TO_PATH = "/";
+
+function getSafeRedirect(next?: string) {
+  if (!next) return NAVIGATE_TO_PATH;
+
+  // Must start with a single "/"
+  if (!next.startsWith("/") || next.startsWith("//")) {
+    return NAVIGATE_TO_PATH;
+  }
+
+  return next;
+}
+
+const route = useRoute();
+const next = getSafeRedirect(route.query.next as string | undefined);
+
 async function login(credentials: Schema) {
   try {
     // toast.add({
     //   title: "Logging you in..",
     //   color: "info",
     // });
-    await $fetch('/api/v1/login', {
-      method: 'POST',
-      body: credentials
-    })
+    await $fetch("/api/v1/login", {
+      method: "POST",
+      body: credentials,
+    });
 
-    await refreshSession()
+    await refreshSession();
     toast.add({
-      title: 'You have successfully logged in',
-      color: 'success'
-    })
-    await navigateTo(NAVIGATE_TO_PATH)
+      title: "You have successfully logged in",
+      color: "success",
+    });
+    // console.log("more esteemed")
+    await navigateTo(next);
   } catch (e) {
     toast.add({
-      title: 'Failed to log you in',
-      color: 'error'
-    })
-    console.error(e)
+      title: "Failed to log you in",
+      color: "error",
+    });
+    console.error(e);
   }
 }
 // #F59E0B
@@ -60,21 +76,16 @@ t
         src="https://plus.unsplash.com/premium_photo-1673690911260-a0d46b420030?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         class="col-start-1 col-end-2 row-start-1 row-end-2 w-full h-full"
         alt="side image"
-      >
+      />
       <div
         class="col-start-1 col-end-2 row-start-1 row-end-2 w-full h-full p-10 flex flex-col"
       >
         <div class="flex gap-2 items-center">
           <div class="size-10 aspect-square rounded-full overflow-hidden">
-            <img
-              src="/logo.svg"
-              class="w-full h-full"
-            >
+            <img src="/logo.svg" class="w-full h-full" />
           </div>
 
-          <p class="unique-font text-white text-xl">
-            Habbit Tracker
-          </p>
+          <p class="unique-font text-white text-xl">Habbit Tracker</p>
         </div>
 
         <div class="mt-auto">
@@ -124,14 +135,10 @@ t
         <UForm
           :schema="schema"
           :state="state"
-          class="flex flex-col gap-10 sm:w-xl w-full border-red-500 mx-auto"
+          class="flex flex-col gap-10 xl:w-lg w-full border-red-500 mx-auto"
           @submit="onSubmit"
         >
-          <UFormField
-            label="Your Email"
-            name="email"
-            class="w-full"
-          >
+          <UFormField label="Your Email" name="email" class="w-full">
             <UInput
               v-model="state.email"
               class="w-full"
@@ -139,11 +146,7 @@ t
               placeholder="john.doe@gmail.com"
             />
           </UFormField>
-          <UFormField
-            label="Password"
-            name="password"
-            class="flex flex-col"
-          >
+          <UFormField label="Password" name="password" class="flex flex-col">
             <UInput
               v-model="state.password"
               class="w-full"
@@ -160,13 +163,15 @@ t
                   :aria-label="show ? 'Hide password' : 'Show password'"
                   :aria-pressed="show"
                   aria-controls="password"
-                  @click="() => { show = !show }"
+                  @click="
+                    () => {
+                      show = !show;
+                    }
+                  "
                 />
               </template>
             </UInput>
-            <p class="mt-1 ms-auto w-fit">
-              Forgot Password?
-            </p>
+            <p class="mt-1 ms-auto w-fit">Forgot Password?</p>
           </UFormField>
           <button
             class="bg-[#F59E0B] w-fit py-2 px-6 rounded font-semibold text-white"

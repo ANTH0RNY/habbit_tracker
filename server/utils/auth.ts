@@ -2,7 +2,7 @@ import type { H3Event, EventHandler, EventHandlerRequest } from 'h3'
 
 export interface AuthedEvent extends H3Event {
   context: H3Event['context'] & {
-    user: User
+    user: PublicUser
   }
 }
 

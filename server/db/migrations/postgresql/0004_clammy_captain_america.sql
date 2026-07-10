@@ -1,0 +1,1 @@
+ALTER TYPE "public"."habit_graph_type" ADD VALUE 'BAR_GRAPH';
