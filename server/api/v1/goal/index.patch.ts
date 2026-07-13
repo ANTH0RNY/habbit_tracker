@@ -34,7 +34,7 @@ const validationSchema = z.object({
 })
 
 export default defineAuthedEventHandler(async (event) => {
-  const { id, name, startMonth, durationMonths, description } = await readValidatedBody(event, validationSchema.parse)
+  const { id, name, startMonth, durationMonths, description, status, notes } = await readValidatedBody(event, validationSchema.parse)
   const user = event.context.user
   const existingGoal = (await db.select().from(goals).where(
     and(
@@ -53,8 +53,8 @@ export default defineAuthedEventHandler(async (event) => {
     startMonth: startMonth ?? existingGoal.startMonth,
     durationMonths: durationMonths ?? existingGoal.durationMonths,
     description: description ?? existingGoal.description,
-    notes: existingGoal.notes,
-    status: existingGoal.status
+    notes: notes ?? existingGoal.notes,
+    status: status ?? existingGoal.status
   }).where(eq(goals.id, id)).returning()
   return result[0]
 })

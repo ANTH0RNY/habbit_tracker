@@ -28,3 +28,16 @@ export function formatDate2(date: Date): string {
     year: 'numeric'
   }).format(date)
 }
+
+export function isoToMonthInput(isoDate: string): string {
+  const date = new Date(isoDate)
+
+  if (isNaN(date.getTime())) {
+    throw new Error(`Invalid ISO date: ${isoDate}`)
+  }
+
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+
+  return `${year}-${month}`
+}

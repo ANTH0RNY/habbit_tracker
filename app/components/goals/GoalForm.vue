@@ -4,10 +4,8 @@ import {
   type GoalCreateSchema,
   goalCreateSchema
 } from '#shared/utils/zod_schema'
-
-type UpdateGoal = Partial<GoalCreateSchema> & {
-  id: string
-}
+import type { UpdateGoal } from '#shared/types/ui'
+import { isoToMonthInput } from '~~/shared/utils/ui_functions'
 
 const { goal, onSuccess, onError } = defineProps<{
   goal?: UpdateGoal
@@ -18,7 +16,7 @@ const { goal, onSuccess, onError } = defineProps<{
 const minMonth = new Date().toISOString().slice(0, 7)
 const defaultState: Partial<GoalCreateSchema> = {
   name: goal?.name ?? undefined,
-  startMonth: goal?.startMonth ?? undefined,
+  startMonth: goal?.startMonth ? isoToMonthInput(goal.startMonth) : undefined,
   durationMonths: goal?.durationMonths ?? 1,
   description: goal?.description ?? undefined
 }

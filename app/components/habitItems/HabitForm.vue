@@ -4,14 +4,14 @@ import {
   habitItemCreateSchema,
   type HabitItemCreateSchema
 } from '~~/shared/utils/zod_schema'
+import type { UpdateHabitItem } from '#shared/types/ui'
 
 const { data: goals } = await useFetch('/api/v1/goal')
 
-type UpdateHabitItem = Partial<HabitItemCreateSchema> & {
-  id: string
-}
-const { habitItem } = defineProps<{
+const { habitItem, onSuccess, onError } = defineProps<{
   habitItem?: UpdateHabitItem
+  onError?: () => void
+  onSuccess?: () => void
 }>()
 
 const toast = useToast()
@@ -38,19 +38,17 @@ async function onSubmit(event: FormSubmitEvent<HabitItemCreateSchema>) {
         title: 'Created habit successfully',
         color: 'success'
       })
+      if (onSuccess) onSuccess()
     } catch (e) {
       console.error(e)
       toast.add({
         title: 'Failed to create habit',
         color: 'error'
       })
+      if (onError) onError()
     }
   } else {
     try {
-      console.table({
-        id: habitItem.id,
-        ...event.data
-      })
       await $fetch('/api/v1/habitItem', {
         method: 'PATCH',
         body: {
@@ -62,12 +60,14 @@ async function onSubmit(event: FormSubmitEvent<HabitItemCreateSchema>) {
         title: 'Updated habit successfully',
         color: 'success'
       })
+      if (onSuccess) onSuccess()
     } catch (e) {
       console.error(e)
       toast.add({
         title: 'Failed to update habit',
         color: 'error'
       })
+      if (onError) onError()
     }
   }
 }
@@ -95,27 +95,13 @@ const goalSelect = computed(() => {
 </script>
 
 <template>
-  <!-- <div v-if="error">
-    <p>Error has occurred</p>
-  </div>
-
-  <div
-    v-if="!goals?.values"
-    class="h-screen w-screen bg-success-50 flex items-center justify-center"
-  >
-    <div>
-      <UIcon name="i-lucide-loader" class="size-12 text-primary animate-spin" />
-      <p class="font-semibold">Loading...</p>
-    </div>
-  </div> -->
-
   <UForm
     class=""
     :schema="habitItemCreateSchema"
     :state="state"
     @submit.prevent="onSubmit"
   >
-    <UCard class="lg:w-2xl md:w-lg m-auto">
+    <UCard class=" m-auto">
       <template #header>
         <h2 class="font-semibold text-primary text-xl">
           Create a new habit

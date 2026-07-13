@@ -1,4 +1,4 @@
-import { pgTable, text, uuid, pgEnum } from 'drizzle-orm/pg-core'
+import { pgTable, text, uuid, pgEnum, unique } from 'drizzle-orm/pg-core'
 import { auditFields } from '~~/server/utils/columns'
 import { goals } from '#server/db/schema/goal'
 import { HabitDataType, HabitGraphType, HabitStatus } from '#shared/types/enums'
@@ -25,8 +25,10 @@ export const habitItems = pgTable('habit_items', {
   dataType: habitDataTypeEnum().notNull(),
   graphType: habitGraphTypeEnum(),
   status: habitStatusEnum().notNull().default(HabitStatus.Active),
-  goalId: uuid().references(() => goals.id),
+  goalId: uuid().references(() => goals.id).notNull(),
 
   ...auditFields
 
-})
+}, table => [
+  unique().on(table.name, table.goalId)
+])

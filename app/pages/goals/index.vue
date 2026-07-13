@@ -5,6 +5,7 @@ import { h, resolveComponent } from 'vue'
 import { formatDate, formatMonthYear } from '~~/shared/utils/ui_functions'
 import { getPaginationRowModel, type Column } from '@tanstack/vue-table'
 import GoalForm from '~/components/goals/GoalForm.vue'
+import type { UpdateGoal } from '#shared/types/ui'
 
 definePageMeta({
   middleware: ['authenticated'],
@@ -12,6 +13,8 @@ definePageMeta({
 })
 
 const openModal = ref(false)
+const updateGoal = ref<UpdateGoal | undefined>(undefined)
+const toast = useToast()
 
 const buttonProps = {
   text: 'Add Goal',
@@ -21,7 +24,14 @@ const buttonProps = {
 }
 
 const goalStatuses = Object.values(GoalStatus) as [GoalStatus, ...GoalStatus[]]
-const { data: goals, refresh: refreshGoals } = useFetch('/api/v1/goal')
+const goalItems = goalStatuses.map(i => ({
+  label: i.toLocaleLowerCase(),
+  value: i
+}))
+
+const { data: goals, refresh: refreshGoals } = useFetch(
+  '/api/v1/goal?order=desc'
+)
 
 type DisplayGoal = Omit<Goal, 'notes' | 'created_at' | 'created_by'>
 
@@ -52,11 +62,66 @@ const displayGoal = computed(() => {
   return items?.filter(i => i.status === selectedStatus.value)
 })
 
-const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 const UDropdownMenu = resolveComponent('UDropdownMenu')
+const USelect = resolveComponent('uSelect')
 
 const DESCRIPTION_LENGTH = 20
+
+type GoalItem = {
+  id: string
+  status: GoalStatus
+}
+
+async function updateStatus(item: GoalItem) {
+  try {
+    await $fetch('/api/v1/goal', {
+      method: 'PATCH',
+      body: {
+        id: item.id,
+        status: item.status
+      }
+    })
+    refreshGoals()
+    toast.add({
+      title: 'Successfully updated status',
+      color: 'success'
+    })
+  } catch (e) {
+    console.error(e)
+    toast.add({
+      title: 'Failed to update status',
+      color: 'error'
+    })
+  }
+}
+const getSelectStyles = (status: GoalStatus): string => {
+  switch (status) {
+    case GoalStatus.Active: {
+      return 'text-blue-500 bg-blue-50'
+    }
+    case GoalStatus.Finished: {
+      return 'text-green-500 bg-green-50'
+    }
+    case GoalStatus.Paused: {
+      return 'text-yellow-500 bg-yellow-50'
+    }
+    case GoalStatus.Failed: {
+      return 'text-red-500 bg-red-50'
+    }
+  }
+}
+
+function handleUpdateModal(item: DisplayGoal) {
+  updateGoal.value = {
+    id: item.id,
+    description: item.description ?? undefined,
+    durationMonths: item.durationMonths,
+    name: item.name,
+    startMonth: item.startMonth
+  }
+  openModal.value = true
+}
 
 const columns: TableColumn<DisplayGoal>[] = [
   {
@@ -67,18 +132,17 @@ const columns: TableColumn<DisplayGoal>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ row }) => {
-      const status = row.getValue('status') as GoalStatus
-      const color = {
-        Active: 'secondary',
-        Finished: 'success',
-        Paused: 'warning',
-        Failed: 'error'
-      }[status.toString()]
-      return h(
-        UBadge,
-        { class: 'text-xs rounded-full', variant: 'outline', color },
-        () => status.toLocaleLowerCase()
-      )
+      return h(USelect, {
+        'items': goalItems,
+        'class': `w-24 ${getSelectStyles(row.original.status)}`,
+        'modelValue': row.original.status,
+        'onUpdate:modelValue': (value: GoalStatus) => {
+          updateStatus({
+            id: row.original.id,
+            status: value
+          })
+        }
+      })
     }
   },
   {
@@ -106,6 +170,30 @@ const columns: TableColumn<DisplayGoal>[] = [
       endMonth.setMonth(endMonth.getMonth() + durationMonths - 1)
 
       return formatMonthYear(formatDate(endMonth))
+    }
+  },
+  {
+    accessorKey: 'actions',
+    header: 'Actions',
+    cell: ({ row }) => {
+      // const id = row.original.id
+      return h(
+        'div',
+        {
+          class: 'flex gap-2'
+        },
+        [
+          h(UButton, {
+            icon: 'i-lucide-pencil',
+            size: 'xs',
+            variant: 'subtle',
+            color: 'warning',
+            onClick: () => {
+              handleUpdateModal(row.original)
+            }
+          })
+        ]
+      )
     }
   }
 ]
@@ -192,6 +280,7 @@ const closeModal = () => {
     >
       <template #content>
         <GoalForm
+          :goal="updateGoal"
           :on-success="closeModal"
           :on-error="closeModal"
         />

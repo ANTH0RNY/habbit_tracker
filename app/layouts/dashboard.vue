@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { formatDate2 } from '~~/shared/utils/ui_functions'
 import MyLogo from '~/assets/my-icons/logo-WB.svg'
+import type { DropdownMenuItem } from '@nuxt/ui'
+
+const { clear: clearSession } = useUserSession()
+
+async function logout() {
+  await clearSession()
+  await navigateTo('/auth/login')
+}
 
 const router = useRoute()
 
@@ -32,10 +40,21 @@ type VariantType = 'link' | 'solid' | 'outline' | 'soft' | 'subtle' | 'ghost'
 const getVariant = (url: string): VariantType => {
   return router.path === url ? 'soft' : 'link'
 }
+
+const dropDownItems = ref<DropdownMenuItem[][]>([
+  [
+    {
+      label: 'Log out',
+      icon: 'i-lucide-log-out',
+      color: 'error',
+      onSelect: logout
+    }
+  ]
+])
 </script>
 
 <template>
-  <div class="flex flex-1 min-h-screen">
+  <div class="flex flex-1 h-screen">
     <div class="w-14 p-2 flex flex-col items-center gap-6">
       <div>
         <div
@@ -84,7 +103,7 @@ const getVariant = (url: string): VariantType => {
       </div>
     </div>
 
-    <div class="flex-1 flex flex-col">
+    <div class="flex-1 flex flex-col h-full">
       <div class="py-0.5 shrink-0 flex gap-3 items-center px-4">
         <div class="ms-auto" />
         <UButton
@@ -107,19 +126,22 @@ const getVariant = (url: string): VariantType => {
             color="neutral"
           />
         </UChip>
-        <UButton
-          variant="ghost"
-          class="ms-6"
-        >
-          <UAvatar
-            :src="avatar"
-            class=""
-            size="lg"
-          />
-        </UButton>
+        <UDropdownMenu :items="dropDownItems">
+          <UButton
+            variant="ghost"
+            class="ms-6"
+          >
+            <UAvatar
+              :src="avatar"
+              class=""
+              size="lg"
+            />
+          </UButton>
+        </UDropdownMenu>
       </div>
+
       <div
-        class="flex-1 me-4 mb-4 rounded-xl overflow-hidden border border-muted bg-[#f9f8f4] flex-col"
+        class="overflow-y-scroll flex-1 me-4 mb-4 rounded-xl overflow-hidden border border-muted bg-[#f9f8f4] flex-col"
       >
         <NuxtLoadingIndicator />
         <slot />
