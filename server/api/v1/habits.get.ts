@@ -1,9 +1,9 @@
-import { db } from "@nuxthub/db"
-import { habitItems } from "#server/db/schema/habitItem"
-import { goals } from "#server/db/schema/goal";
-import { and, eq, sql } from "drizzle-orm";
+import { db } from '@nuxthub/db'
+import { habitItems } from '#server/db/schema/habitItem'
+import { goals } from '#server/db/schema/goal'
+import { and, eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { HabitItem } from "~~/shared/types/db";
+import type { HabitItem } from '~~/shared/types/db'
 
 const dateSchema = z
   .string()
@@ -12,25 +12,25 @@ const dateSchema = z
     const [y, m, d] = val.split('-').map(Number)
     const date = new Date(Date.UTC(y!, m! - 1, d))
     return (
-      date.getUTCFullYear() === y &&
-      date.getUTCMonth() === m! - 1 &&
-      date.getUTCDate() === d
+      date.getUTCFullYear() === y
+      && date.getUTCMonth() === m! - 1
+      && date.getUTCDate() === d
     )
   }, 'Invalid calendar date')
   .optional()
-  .transform((val) => val ?? new Date().toISOString().slice(0, 10))
+  .transform(val => val ?? new Date().toISOString().slice(0, 10))
 
 const validGoalsQuerySchema = z.object({
-  date: dateSchema, // date must be of `YYYY-MM-DD` format
+  date: dateSchema // date must be of `YYYY-MM-DD` format
 })
 
 export default defineAuthedEventHandler(async (event) => {
-  const user = event.context.user;
+  const user = event.context.user
   const result = await getValidatedQuery(event, validGoalsQuerySchema.safeParse)
   if (!result.success) {
     throw createError({
       status: 400,
-      message: result.error.issues[0]?.message ?? "Invalid query"
+      message: result.error.issues[0]?.message ?? 'Invalid query'
     })
   }
   const checkDate = result.data.date

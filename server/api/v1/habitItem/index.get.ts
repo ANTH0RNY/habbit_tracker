@@ -16,7 +16,6 @@ export default defineAuthedEventHandler(async (event) => {
   const goal = query.goal as string | undefined
   const order = query.order as '' | 'desc' | 'asc' | undefined
   if (goal) conditions.push(eq(habitItems.goalId, goal))
-  console.log(order)
   if (order === '' || order === 'asc') {
     return await db.select().from(habitItems).where(
       and(...conditions)

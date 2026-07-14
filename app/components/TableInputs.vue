@@ -1,21 +1,20 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from "@nuxt/ui";
-import Accordion from "./Accordion.vue";
-
-const items: DropdownMenuItem[] = [
-  {
-    label: "hello",
-    slot: "hello" as const,
-  },
-];
+import Accordion from './AccordionDropDown.vue'
 </script>
+
 <template>
   <div class="w-full flex flex-col gap-1">
     <div class="flex gap-2 w-full">
-      <UFormField label="Memorable moments." class="w-full">
+      <UFormField
+        label="Memorable moments."
+        class="w-full"
+      >
         <UInput class="w-full" />
       </UFormField>
-      <UFormField label="Good things today." class="w-full">
+      <UFormField
+        label="Good things today."
+        class="w-full"
+      >
         <UInput class="w-full" />
       </UFormField>
     </div>
@@ -33,10 +32,11 @@ const items: DropdownMenuItem[] = [
         </div>
       </template>
       <template #body>
-        <UFormField label="Summary"
-        class="w-full"
+        <UFormField
+          label="Summary"
+          class="w-full"
         >
-          <UTextarea class="w-full"/>
+          <UTextarea class="w-full" />
         </UFormField>
       </template>
     </Accordion>

@@ -41,15 +41,19 @@ function toggle() {
 function close() {
   isOpen.value = false
 }
-function open() {
-  isOpen.value = true
-}
+// function open() {
+//   isOpen.value = true
+// }
 </script>
 
 <template>
   <div>
     <div @click="toggle">
-      <slot :open="isOpen" :close="close" :toggle="toggle" />
+      <slot
+        :open="isOpen"
+        :close="close"
+        :toggle="toggle"
+      />
     </div>
 
     <div
@@ -61,7 +65,12 @@ function open() {
     >
       <div class="overflow-hidden">
         <div :class="contentClass">
-          <slot name="body" :open="isOpen" :close="close" :toggle="toggle" />
+          <slot
+            name="body"
+            :open="isOpen"
+            :close="close"
+            :toggle="toggle"
+          />
         </div>
       </div>
     </div>

@@ -46,9 +46,9 @@ function toggle() {
 function close() {
   isOpen.value = false
 }
-function open() {
-  isOpen.value = true
-}
+// function open() {
+//   isOpen.value = true
+// }
 
 function onBodyClick() {
   if (props.closeOnBodyClick) close()
@@ -73,9 +73,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="rootRef" class="relative inline-block">
+  <div
+    ref="rootRef"
+    class="relative inline-block"
+  >
     <div @click="toggle">
-      <slot :open="isOpen" :close="close" :toggle="toggle" />
+      <slot
+        :open="isOpen"
+        :close="close"
+        :toggle="toggle"
+      />
     </div>
 
     <Transition
@@ -92,7 +99,12 @@ onBeforeUnmount(() => {
         :class="[align === 'right' ? 'right-0' : 'left-0', contentClass]"
         @click="onBodyClick"
       >
-        <slot name="body" :open="isOpen" :close="close" :toggle="toggle" />
+        <slot
+          name="body"
+          :open="isOpen"
+          :close="close"
+          :toggle="toggle"
+        />
       </div>
     </Transition>
   </div>
