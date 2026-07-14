@@ -26,7 +26,7 @@ export function formatDate2(date: Date): string {
     day: 'numeric',
     month: 'short',
     year: 'numeric'
-  }).format(date)
+  }).format(date) // 'Mon, 13 Jul 2026'
 }
 
 export function isoToMonthInput(isoDate: string): string {
@@ -40,4 +40,15 @@ export function isoToMonthInput(isoDate: string): string {
   const month = String(date.getMonth() + 1).padStart(2, '0')
 
   return `${year}-${month}`
+}
+
+export function formatDate3(date: Date): string{
+  return new Intl.DateTimeFormat('en-GB', { day:'numeric',month:'short', year:'numeric'}).format(date) // formats to '13 Jul 2026'
+}
+
+export function formatDate4(date: Date): string{
+  return new Intl.DateTimeFormat('en-GB', { month:'short', year:'numeric'}).format(date) // formats to 'Jul 2026'
+}
+export function daysInMonth(date: Date): number {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 }
