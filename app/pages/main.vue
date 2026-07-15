@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatDate4 } from '~~/shared/utils/ui_functions'
+import { dateToYearMonth, formatDate4 } from '~~/shared/utils/ui_functions'
 
 definePageMeta({
   middleware: 'authenticated',
@@ -7,44 +7,59 @@ definePageMeta({
 })
 
 const DATE = new Date()
+const toast = useToast()
 
 const { data: habits } = useFetch('/api/v1/habits')
+const { data: keyDates, refresh: refreshKeyDate } = useFetch(
+  `/api/v1/keyDate?month=${dateToYearMonth(DATE)}`
+)
+// console.log(keyDates.value)
 
-type ImportantDates = {
-  id: string
-  date: Date
-  name: string
-}
-
-const importantDates: ImportantDates[] = [
-  {
-    id: '6a6f95d8-7b74-4bb0-90bb-92d9e4cf0c11',
-    date: new Date('2026-07-04'),
-    name: 'Quarterly Safety Inspection'
-  },
-  {
-    id: 'cb4f08d9-9d95-4b39-b8f6-7dc16bb5e3e5',
-    date: new Date('2026-07-10'),
-    name: 'Equipment Maintenance'
-  },
-  {
-    id: 'd4d86d68-23c5-45f3-a5c6-43d9f9db8d17',
-    date: new Date('2026-07-16'),
-    name: 'Staff Compliance Training'
-  },
-  {
-    id: '8f5c5d5d-1b8c-4b78-8c88-efc5b8f1db58',
-    date: new Date('2026-07-22'),
-    name: 'Fire Drill'
-  },
-  {
-    id: 'fc2fd4c6-f30c-4bb4-8e31-c5d8b68d0df7',
-    date: new Date('2026-07-29'),
-    name: 'Monthly Operations Review'
-  }
-]
 const nDays = daysInMonth(DATE)
 const nHabit = computed(() => (habits.value ?? []).length)
+
+async function handleDelete(id: string) {
+  try {
+    await $fetch(`/api/v1/keyDate/${id}`, {
+      method: 'DELETE'
+    })
+    refreshKeyDate()
+    toast.add({
+      title: 'Successfully deleted item',
+      color: 'success'
+    })
+  } catch (e) {
+    console.log(e)
+    toast.add({
+      title: 'Failed to delete key date',
+      color: 'error'
+    })
+  }
+}
+
+async function handleCheckbox(value: boolean | 'indeterminate', id: string) {
+  if (value === 'indeterminate') return
+  try {
+    await $fetch('/api/v1/keyDate', {
+      method: 'PATCH',
+      body: {
+        id,
+        done: value
+      }
+    })
+    refreshKeyDate()
+    toast.add({
+      title: 'Successfully updated key date',
+      color: 'success'
+    })
+  } catch (e) {
+    console.error(e)
+    toast.add({
+      title: 'Failed to update key date',
+      color: 'error'
+    })
+  }
+}
 
 function getBaseStyles() {
   return {
@@ -86,6 +101,9 @@ function getHabitLabelStyle(idx: number) {
 }
 
 const openCreateKeyDateModal = ref(false)
+const sortedKeyDates = computed(() =>
+  (keyDates.value ?? []).sort((a, b) => a.date.localeCompare(b.date))
+)
 </script>
 
 <template>
@@ -105,7 +123,7 @@ const openCreateKeyDateModal = ref(false)
             </h2>
             <UModal
               v-model:open="openCreateKeyDateModal"
-              title="Create key date."
+              :title="`Create key date for ${formatDate4(DATE)}.`"
             >
               <UTooltip text="Add Key Dates">
                 <UButton
@@ -119,27 +137,35 @@ const openCreateKeyDateModal = ref(false)
               <template #body>
                 <CreateKeyDate
                   :date="DATE"
-                  :close="() => (openCreateKeyDateModal = false)"
+                  :close="
+                    () => {
+                      openCreateKeyDateModal = false;
+                      refreshKeyDate();
+                    }
+                  "
                 />
               </template>
             </UModal>
           </div>
           <div class="grid grid-rows-3 grid-flow-col auto-cols-max gap-y-2">
             <div
-              v-for="i in importantDates"
+              v-for="i in sortedKeyDates"
               :key="i.id"
               class="grid grid-cols-[auto_auto_1fr_auto] gap-2 items-center pr-3 py-1"
             >
-              <UCheckbox />
+              <UCheckbox
+                :default-value="i.done"
+                @update:model-value="(e) => handleCheckbox(e, i.id)"
+              />
               <UButton
-                :color="`${i.date.getDate() < DATE.getDate() ? 'error' : 'success'}`"
+                :color="`${new Date(i.date).getDate() < DATE.getDate() ? 'error' : 'success'}`"
                 variant="soft"
                 class=""
               >
                 {{
                   new Intl.DateTimeFormat("en-GB", {
                     day: "2-digit"
-                  }).format(i.date)
+                  }).format(new Date(i.date))
                 }}
               </UButton>
               <p class="text-sm">
@@ -150,6 +176,7 @@ const openCreateKeyDateModal = ref(false)
                 size="sm"
                 color="error"
                 variant="ghost"
+                @click="() => handleDelete(i.id)"
               />
             </div>
           </div>

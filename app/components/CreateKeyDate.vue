@@ -28,13 +28,20 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   try {
     const body = {
       name: event.data.name,
-      date: new Date(
-        date.getFullYear(),
-        date.getMonth(),
-        event.data.date
-      ).toISOString()
+      date: formatDate(
+        new Date(date.getFullYear(), date.getMonth(), event.data.date)
+      )
     }
     console.table(body)
+    const result = await $fetch('/api/v1/keyDate', {
+      method: 'POST',
+      body
+    })
+    console.log(result)
+    toast.add({
+      title: 'Successfully added a key date',
+      color: 'success'
+    })
 
     if (close) close()
   } catch (e) {
@@ -55,9 +62,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     @submit="onSubmit"
   >
     <UFormField
-      label="Date"
+      label="Day"
       name="date"
       class="w-full"
+      help="e.g 1 for 1st of this month"
     >
       <UInput
         v-model="state.date"

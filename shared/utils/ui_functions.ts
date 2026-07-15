@@ -42,6 +42,10 @@ export function isoToMonthInput(isoDate: string): string {
   return `${year}-${month}`
 }
 
+export function dateToYearMonth(date: Date): string {
+  return isoToMonthInput(date.toISOString())
+}
+
 export function formatDate3(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date) // formats to '13 Jul 2026'
 }
